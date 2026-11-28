@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Service Check — Независимый аудит клиентского сервиса</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #121316;
+      --surface-container-low: #17191e;
+      --surface-container: #1f2229;
+      --surface-container-high: #282c35;
+      --on-surface: #f4f5f7;
+      --on-surface-variant: #a8aeb8;
+      --outline: #5c4c2a;
+      --outline-variant: #2d313b;
+      --primary: #dcb44e;
+      --on-primary: #121316;
+      --primary-container: #2b2415;
+      --on-primary-container: #f5da88;
+      --secondary: #8c95a6;
+      --tertiary: #f0cf72;
+      --error: #f27474;
+      --on-error: #1a0606;
+      --metal-stop-1: #9a731e;
+      --metal-stop-2: #f6df8f;
+      --metal-stop-3: #c79a32;
+      --accent-sheen: linear-gradient(135deg, #a87f24 0%, #f4da84 42%, #d2a43b 70%, #8f6919 100%);
+      --accent-sheen-hover: linear-gradient(135deg, #be922d 0%, #fae59c 45%, #dfb248 75%, #a77d21 100%);
+      --accent-glow: radial-gradient(circle at 86% 12%, rgba(220, 180, 78, 0.14), transparent 52%);
+      --accent-tint: rgba(220, 180, 78, 0.12);
+      --accent-border: rgba(220, 180, 78, 0.36);
+      --positive: #3ec98f;
+      --positive-tint: rgba(62, 201, 143, 0.13);
+      --warning: #f0b44c;
+      --warning-tint: rgba(240, 180, 76, 0.14);
+      --warning-border: rgba(240, 180, 76, 0.48);
+      --error-tint: rgba(242, 116, 116, 0.12);
+      --focus: #dcb44e;
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-accent: 1px solid var(--accent-border);
+      --panel-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.32);
+      --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.65);
+      --backdrop-scrim: rgba(8, 9, 12, 0.78);
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+      --display-size: clamp(2.15rem, 1.4rem + 3.2vw, 3.35rem);
+      --headline-size: clamp(1.55rem, 1.2rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: 0.75rem;
+      --rounded: 0.5rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+      --space-3xl: 5rem;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    html[data-theme="light"] {
+      color-scheme: light;
+      --background: #ffffff;
+      --surface-container-low: #f4f5f7;
+      --surface-container: #edeff2;
+      --surface-container-high: #e3e6eb;
+      --on-surface: #14171c;
+      --on-surface-variant: #4a525f;
+      --outline: #8bb5a6;
+      --outline-variant: #dcdfe6;
+      --primary: #0b6e4f;
+      --on-primary: #ffffff;
+      --primary-container: #dff4ec;
+      --on-primary-container: #064b35;
+      --secondary: #4e5b56;
+      --tertiary: #0e8762;
+      --error: #c62828;
+      --on-error: #ffffff;
+      --metal-stop-1: #044e38;
+      --metal-stop-2: #24c78d;
+      --metal-stop-3: #097654;
+      --accent-sheen: linear-gradient(135deg, #054e39 0%, #10b981 36%, #059669 66%, #0f766e 100%);
+      --accent-sheen-hover: linear-gradient(135deg, #065f46 0%, #34d399 38%, #10b981 68%, #0d9488 100%);
+      --accent-glow: radial-gradient(circle at 86% 12%, rgba(16, 185, 129, 0.12), transparent 52%);
+      --accent-tint: rgba(11, 110, 79, 0.10);
+      --accent-border: rgba(11, 110, 79, 0.30);
+      --positive: #0b6e4f;
+      --positive-tint: rgba(11, 110, 79, 0.10);
+      --warning: #a15206;
+      --warning-tint: rgba(217, 119, 6, 0.11);
+      --warning-border: rgba(180, 83, 9, 0.42);
+      --error-tint: rgba(198, 40, 40, 0.10);
+      --focus: #0b6e4f;
+      --panel-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      --shadow-card: 0 8px 24px rgba(17, 24, 39, 0.06);
+      --shadow-modal: 0 24px 60px rgba(17, 24, 39, 0.22);
+      --backdrop-scrim: rgba(15, 23, 30, 0.56);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0; padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-md) var(--space-md) var(--space-2xl);
+      max-width: 960px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    .site-header {
+      border-bottom: var(--hairline);
+      background: var(--background);
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .brand-lockup { display: flex; align-items: center; gap: var(--space-sm); }
+    .brand-shield { width: 44px; height: 44px; flex-shrink: 0; display: grid; place-items: center; filter: drop-shadow(0 4px 10px var(--accent-tint)); }
+    .brand-text { display: flex; flex-direction: column; gap: 2px; }
+    .brand-title { font-family: var(--font-headline); font-size: 1.375rem; font-weight: 700; line-height: 1.05; letter-spacing: -0.01em; color: var(--on-surface); }
+    .brand-badge { font-family: var(--font-label); font-size: var(--label-size); color: var(--primary); line-height: 1.25; letter-spacing: 0.01em; }
+    .header-actions { display: flex; align-items: center; gap: var(--space-sm); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: var(--space-sm);
+      min-height: 44px; padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded); font-size: 0.9375rem; font-weight: 600;
+      cursor: pointer; border: 1px solid transparent; text-decoration: none;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  opacity var(--dur-short) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-primary { background: var(--accent-sheen); color: var(--on-primary); box-shadow: var(--panel-highlight); }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-sheen-hover); box-shadow: 0 6px 20px var(--accent-tint); }
+    .btn-secondary { background: var(--surface-container); color: var(--on-surface); border-color: var(--outline-variant); }
+    .btn-secondary:hover:not(:disabled) { background: var(--surface-container-high); border-color: var(--accent-border); }
+    .btn-outline-accent { background: var(--accent-tint); color: var(--primary); border-color: var(--accent-border); }
+    .btn-outline-accent:hover:not(:disabled) { background: var(--primary-container); color: var(--on-primary-container); }
+
+    .theme-toggle {
+      min-height: 44px; padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container); color: var(--on-surface);
+      border: var(--hairline); display: inline-flex; align-items: center; gap: var(--space-xs);
+      font-family: var(--font-label); font-size: var(--label-size); font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .theme-toggle:hover { background: var(--surface-container-high); border-color: var(--accent-border); }
+
+    .icon-btn {
+      min-width: 44px; min-height: 44px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: var(--rounded);
+      background: var(--surface-container); color: var(--on-surface);
+      border: var(--hairline); cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .icon-btn:hover { background: var(--surface-container-high); }
+
+    .hero-card {
+      position: relative;
+      background-color: var(--surface-container-low);
+      background-image: var(--accent-glow);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight), var(--shadow-card);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      display: grid; gap: var(--space-lg);
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: var(--space-xs);
+      font-family: var(--font-label); font-size: var(--label-size); font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase; color: var(--primary);
+    }
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-headline); font-size: var(--display-size); font-weight: 700;
+      line-height: 1.08; letter-spacing: -0.015em; color: var(--on-surface);
+    }
+    .hero-title em { font-style: italic; font-weight: 500; color: var(--primary); }
+    .hero-lede { margin: 0; max-width: 64ch; color: var(--on-surface-variant); font-size: clamp(1.02rem, 0.98rem + 0.25vw, 1.125rem); line-height: 1.65; }
+    .hero-cta-row { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm); padding-top: var(--space-md); border-top: var(--hairline);
+    }
+    .stat-tile { background: var(--surface-container); border: var(--hairline); border-radius: var(--rounded); padding: var(--space-md); display: flex; flex-direction: column; gap: 2px; }
+    .stat-value { font-family: var(--font-label); font-size: 1.375rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--primary); line-height: 1.2; }
+    .stat-label { font-size: 0.875rem; color: var(--on-surface-variant); }
+
+    .section-block { display: grid; gap: var(--space-lg); }
+    .section-header { display: grid; gap: var(--space-xs); }
+    .section-title { margin: 0; font-family: var(--font-headline); font-size: var(--headline-size); font-weight: 700; line-height: 1.15; color: var(--on-surface); }
+    .section-desc { margin: 0; max-width: 65ch; color: var(--on-surface-variant); }
+
+    /* CTA Banners */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--surface-container-high) 0%, var(--surface-container) 100%);
+      border: var(--hairline-accent);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-card), var(--panel-highlight);
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-banner::before {
+      content: "";
+      position: absolute;
+      top: -50%; left: -50%; width: 200%; height: 200%;
+      background: radial-gradient(circle, var(--accent-tint) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .cta-banner h3 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      margin: 0;
+      color: var(--on-surface);
+      position: relative;
+    }
+    .cta-banner p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 1.05rem;
+      max-width: 60ch;
+      position: relative;
+    }
+    .cta-banner .btn {
+      margin-top: var(--space-sm);
+      position: relative;
+    }
+
+    /* Easy Grid */
+    .easy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: var(--space-md); }
+    .easy-card {
+      background: var(--surface-container); border: var(--hairline); box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg); padding: var(--space-lg);
+      display: flex; flex-direction: column; gap: var(--space-sm);
+      position: relative;
+      overflow: hidden;
+    }
+    .easy-card::after {
+      content: "";
+      position: absolute; top: 0; left: 0; width: 3px; height: 100%;
+      background: var(--primary);
+      opacity: 0.8;
+    }
+
+    /* Levels / Progression */
+    .level-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: var(--space-md); align-items: stretch; }
+    .level-card {
+      background: var(--surface-container); border: var(--hairline);
+      border-radius: var(--rounded-lg); padding: var(--space-lg);
+      display: flex; flex-direction: column; gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .level-card:hover { transform: translateY(-4px); border-color: var(--accent-border); }
+    .level-card.lvl-1 { border-top: 4px solid #a8aeb8; }
+    .level-card.lvl-2 { border-top: 4px solid #cd7f32; }
+    .level-card.lvl-3 { border-top: 4px solid #dcb44e; background-image: var(--accent-glow); }
+    .level-badge {
+      font-family: var(--font-label); font-size: var(--label-size); font-weight: 600;
+      padding: 4px 8px; border-radius: var(--rounded); display: inline-block; width: fit-content;
+      background: var(--surface-container-high); color: var(--on-surface-variant); margin-bottom: var(--space-xs);
+    }
+    .lvl-1 .level-badge { color: #a8aeb8; }
+    .lvl-2 .level-badge { color: #cd7f32; }
+    .lvl-3 .level-badge { color: var(--primary); background: var(--primary-container); }
+    .level-price { font-family: var(--font-label); font-size: 1.5rem; font-weight: 700; color: var(--on-surface); margin: var(--space-xs) 0; }
+
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: var(--space-md); }
+    .method-card {
+      background: var(--surface-container); border: var(--hairline); box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg); padding: var(--space-lg);
+      display: grid; gap: var(--space-sm); align-content: start;
+    }
+    .method-icon-wrap { width: 40px; height: 40px; border-radius: var(--rounded); background: var(--accent-tint); border: var(--hairline-accent); color: var(--primary); display: grid; place-items: center; }
+    .method-title { margin: 0; font-size: 1.0625rem; font-weight: 600; line-height: 1.35; color: var(--on-surface); }
+    .method-text { margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant); }
+
+    .stepper-panel { background: var(--surface-container-low); border: var(--hairline); border-radius: var(--rounded-lg); padding: var(--space-lg); display: grid; gap: var(--space-md); }
+    .stepper-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr)); gap: var(--space-sm); }
+    .step-tab {
+      min-height: 44px; padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded); border: var(--hairline);
+      background: var(--surface-container); color: var(--on-surface-variant);
+      text-align: left; cursor: pointer;
+      display: flex; flex-direction: column; gap: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .step-tab:hover { background: var(--surface-container-high); }
+    .step-tab.active { background: var(--primary-container); border-color: var(--accent-border); color: var(--on-primary-container); }
+    .step-tab-num { font-family: var(--font-label); font-size: var(--label-size); font-weight: 600; color: var(--primary); }
+    .step-tab-label { font-size: 0.9rem; font-weight: 600; color: inherit; }
+    .step-detail-box { background: var(--surface-container); border: var(--hairline); border-radius: var(--rounded); padding: var(--space-md); display: grid; gap: var(--space-xs); }
+
+    /* ===== Retail Objects Section ===== */
+    .instruction-banner {
+      background: var(--warning-tint); border: 1px solid var(--warning-border);
+      border-radius: var(--rounded); padding: var(--space-md);
+      display: flex; align-items: flex-start; gap: var(--space-sm);
+      color: var(--on-surface); font-size: 0.9375rem;
+    }
+    .instruction-banner-icon { color: var(--warning); flex-shrink: 0; margin-top: 2px; }
+
+    .store-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .store-badge {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-micro) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .store-badge:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-border);
+    }
+    .store-icon {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--accent-tint);
+      color: var(--primary);
+      display: grid; place-items: center;
+      flex-shrink: 0;
+    }
+    .store-name {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+    .store-note {
+      grid-column: 1 / -1;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      text-align: center;
+      margin-top: var(--space-sm);
+    }
+
+    /* ===== FAQ ===== */
+    .faq-grid { display: grid; gap: var(--space-sm); }
+    .faq-item {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      transition: border-color var(--dur-short) var(--ease-out);
+    }
+    .faq-item[open] { border-color: var(--accent-border); }
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      font-weight: 600;
+      color: var(--on-surface);
+      min-height: 44px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: "+";
+      font-family: var(--font-label);
+      font-size: 1.25rem;
+      color: var(--primary);
+      line-height: 1;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-body {
+      padding: 0 var(--space-lg) var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      line-height: 1.65;
+    }
+
+    /* ===== Guarantee ===== */
+    .guarantee-card {
+      background-color: var(--surface-container-low);
+      background-image: var(--accent-glow);
+      border: var(--hairline-accent);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .channel-handle { font-family: var(--font-label); font-size: 0.9375rem; font-weight: 600; color: var(--primary); }
+
+    /* ===== Footer ===== */
+    .site-footer {
+      border-top: var(--hairline);
+      padding: var(--space-xl) var(--space-md);
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* ===== Modals ===== */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 1000;
+      background: var(--backdrop-scrim);
+      display: none; align-items: center; justify-content: center;
+      padding: var(--space-md);
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-dialog {
+      width: 100%; max-width: 480px; max-height: 90dvh;
+      overflow-y: auto;
+      background: var(--surface-container);
+      border: var(--hairline-accent);
+      box-shadow: var(--shadow-modal);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid; gap: var(--space-md);
+    }
+    .modal-top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-sm); }
+    .modal-title { margin: 0; font-family: var(--font-headline); font-size: 1.5rem; font-weight: 700; line-height: 1.2; color: var(--on-surface); }
+    .instruction-alert-box {
+      background: var(--warning-tint);
+      border: 1px solid var(--warning-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface); font-weight: 500; line-height: 1.55;
+    }
+    .checkbox-row {
+      display: flex; align-items: flex-start; gap: var(--space-sm);
+      padding: var(--space-sm); border-radius: var(--rounded);
+      background: var(--surface-container-low); border: var(--hairline);
+      cursor: pointer; min-height: 44px;
+    }
+    .checkbox-row input[type="checkbox"] { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--primary); cursor: pointer; flex-shrink: 0; }
+    .contact-option-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid; gap: var(--space-sm);
+    }
+    .contact-handle-row { display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap; }
+    .inline-error {
+      font-size: 0.875rem;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--error-tint);
+      color: var(--error);
+      display: none;
+    }
+    .inline-error.visible { display: block; }
+    .launched-panel {
+      background: var(--surface-container-low);
+      border: var(--hairline-accent);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: none; gap: var(--space-sm);
+    }
+    .launched-panel.visible { display: grid; }
+
+    @media (max-width: 640px) {
+      .page-grid { grid-template-columns: 1fr; padding: var(--space-sm) var(--space-sm) var(--space-xl); gap: var(--space-lg); }
+      .hero-card { padding: var(--space-lg) var(--space-md); }
+      .hero-cta-row .btn { width: 100%; }
+      .header-inner { padding: var(--space-sm) var(--space-md); }
+      .brand-title { font-size: 1.2rem; }
+      .cta-banner { padding: var(--space-lg) var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-lockup">
+        <div class="brand-shield" aria-hidden="true">
+          <svg width="44" height="44" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="shieldMetal" x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" style="stop-color: var(--metal-stop-1);" />
+                <stop offset="46%" style="stop-color: var(--metal-stop-2);" />
+                <stop offset="100%" style="stop-color: var(--metal-stop-3);" />
+              </linearGradient>
+              <linearGradient id="shieldCore" x1="12" y1="8" x2="36" y2="40" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" style="stop-color: var(--surface-container-high);" />
+                <stop offset="100%" style="stop-color: var(--background);" />
+              </linearGradient>
+            </defs>
+            <path d="M24 3L41 9.5V22.5C41 33.4 33.7 41.6 24 45C14.3 41.6 7 33.4 7 22.5V9.5L24 3Z" fill="url(#shieldMetal)" />
+            <path d="M24 6.2L38 11.6V22.4C38 31.6 31.9 38.6 24 41.6C16.1 38.6 10 31.6 10 22.4V11.6L24 6.2Z" fill="url(#shieldCore)" />
+            <path d="M24 9.5L34.5 13.6V22.2C34.5 29.4 29.8 35.1 24 37.8C18.2 35.1 13.5 29.4 13.5 22.2V13.6L24 9.5Z" stroke="url(#shieldMetal)" stroke-width="1.2" opacity="0.65" />
+            <path d="M24 14L17.2 31H20.6L22 27.2H26L27.4 31H30.8L24 14ZM22.9 24.4L24 21.1L25.1 24.4H22.9Z" fill="url(#shieldMetal)" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Service Check</span>
+          <span class="brand-badge">Независимый аудит клиентского сервиса</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Переключить тему оформления">
+          <i data-lucide="sun-moon" width="16" height="16" aria-hidden="true"></i>
+          <span id="themeToggleLabel">Тема: Золото</span>
+        </button>
+        <button type="button" class="btn btn-outline-accent" onclick="openContactModal()">
+          <i data-lucide="message-circle" width="16" height="16" aria-hidden="true"></i>
+          <span>Связаться</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+    <!-- HERO -->
+    <section class="hero-card" aria-labelledby="hero-heading">
+      <div class="eyebrow">
+        <i data-lucide="shield-check" width="15" height="15" aria-hidden="true"></i>
+        <span>ТАЙНЫЙ ПОКУПАТЕЛЬ • АУДИТ РИТЕЙЛА</span>
+      </div>
+
+      <h1 id="hero-heading" class="hero-title">
+        Оценка клиентского пути <em>изнутри</em>
+      </h1>
+
+      <p class="hero-lede">
+        Качество клиентского сервиса лучше оценивать изнутри — глазами обычного покупателя. Мы проводим независимый аудит пути пользователя: от оформления заказа и работы курьера до визита в магазин. <strong>Мы официально являемся партнёрами с крупнейшими банками (Альфа-Банк, ВТБ, Т-Банк и др.)</strong> и лидерами ритейла. Это просто, увлекательно и выгодно!
+      </p>
+
+      <div class="hero-cta-row">
+        <button type="button" class="btn btn-primary" onclick="scrollToSection('objects')">
+          <i data-lucide="store" width="18" height="18" aria-hidden="true"></i>
+          <span>Узнать про объекты проверок</span>
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="openContactModal()">
+          <i data-lucide="send" width="18" height="18" aria-hidden="true"></i>
+          <span>Задать вопрос команде</span>
+        </button>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-tile">
+          <span class="stat-value">30 000 ₽</span>
+          <span class="stat-label">средний доход в месяц</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-value">10+</span>
+          <span class="stat-label">сервисов-партнёров</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-value">до 3 000 ₽</span>
+          <span class="stat-label">за отдельные задания</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY IT'S EASY -->
+    <section id="easy" class="section-block" aria-labelledby="easy-heading">
+      <div class="section-header">
+        <span class="eyebrow">ПРОСТО И ЛЕГКО</span>
+        <h2 id="easy-heading" class="section-title">Почему это сможет каждый?</h2>
+        <p class="section-desc">
+          Вам не нужно быть экспертом или иметь специальное образование. Всё, что требуется — это ваша внимательность и 20 минут свободного времени.
+        </p>
+      </div>
+
+      <div class="easy-grid">
+        <article class="easy-card">
+          <div class="method-icon-wrap" style="background: var(--positive-tint); border-color: transparent; color: var(--positive);">
+            <i data-lucide="sparkles" width="20" height="20"></i>
+          </div>
+          <h3 class="method-title">Без опыта и навыков</h3>
+          <p class="method-text">Мы даём максимально подробные и понятные чек-листы. Просто отвечайте на вопросы «да/нет» и описывайте то, что видите.</p>
+        </article>
+
+        <article class="easy-card">
+          <div class="method-icon-wrap" style="background: var(--accent-tint); border-color: transparent; color: var(--primary);">
+            <i data-lucide="clock" width="20" height="20"></i>
+          </div>
+          <h3 class="method-title">Свободный график</h3>
+          <p class="method-text">Вы сами выбираете, когда и какие задания выполнять. Совмещайте с учебой, работой или сидением с детьми.</p>
+        </article>
+
+        <article class="easy-card">
+          <div class="method-icon-wrap" style="background: var(--surface-container-high); border-color: transparent; color: var(--on-surface);">
+            <i data-lucide="smile" width="20" height="20"></i>
+          </div>
+          <h3 class="method-title">Увлекательный процесс</h3>
+          <p class="method-text">Это похоже на игру в детектива. Вы ходите по магазинам, делаете покупки и незаметно оцениваете работу сервиса.</p>
+        </article>
+
+        <article class="easy-card">
+          <div class="method-icon-wrap" style="background: var(--warning-tint); border-color: transparent; color: var(--warning);">
+            <i data-lucide="banknote" width="20" height="20"></i>
+          </div>
+          <h3 class="method-title">Предоплата и быстрые выплаты</h3>
+          <p class="method-text">Мы делаем предоплату перед началом задания, чтобы вы были уверены в нас. А остаток выплачиваем сразу после проверки отчёта.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- METHODOLOGY -->
+    <section id="methodology" class="section-block" aria-labelledby="method-heading">
+      <div class="section-header">
+        <span class="eyebrow">МЕТОДОЛОГИЯ АУДИТА</span>
+        <h2 id="method-heading" class="section-title">Как формируется объективная оценка</h2>
+        <p class="section-desc">
+          За каждым отчётом — реальный опыт взаимодействия с магазином или сервисом. Узнайте, как из отдельных проверок тайных покупателей складывается объективная картина качества обслуживания:
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <article class="method-card">
+          <div class="method-icon-wrap" aria-hidden="true">
+            <i data-lucide="list-checks" width="20" height="20"></i>
+          </div>
+          <h3 class="method-title">Строгие критерии вместо личных впечатлений</h3>
+          <p class="method-text">
+            В отчёт попадают только проверяемые параметры: скорость обслуживания на кассе, чистота зала, наличие товара на полках и корректность работы персонала.
+          </p>
+        </article>
+
+        <article class="method-card">
+          <div class="method-icon-wrap" aria-hidden="true">
+            <i data-lucide="footprints" width="20" height="20"></i>
+          </div>
+          <h3 class="method-title">Пошаговая фиксация каждого этапа покупки</h3>
+          <p class="method-text">
+            Тайный покупатель проходит весь клиентский маршрут целиком: от входа в магазин (или оформления онлайн-заказа) до момента оплаты и получения чека.
+          </p>
+        </article>
+
+        <article class="method-card">
+          <div class="method-icon-wrap" aria-hidden="true">
+            <i data-lucide="wallet" width="20" height="20"></i>
+          </div>
+          <h3 class="method-title">Прямой отчёт руководителю и моментальная выплата</h3>
+          <p class="method-text">
+            После подтверждения визита или получения заказа вы отправляете короткую анкету по шаблону и получаете оговорённую выплату без задержек.
+          </p>
+        </article>
+
+        <article class="method-card">
+          <div class="method-icon-wrap" aria-hidden="true">
+            <i data-lucide="lock" width="20" height="20"></i>
+          </div>
+          <h3 class="method-title">Прозрачный регламент и защита ваших данных</h3>
+          <p class="method-text">
+            Все задания выполняются по строгому чек-листу. Никаких серых схем, скрытых платежей или передачи ваших личных данных третьим лицам.
+          </p>
+        </article>
+      </div>
+
+      <div class="stepper-panel">
+        <div class="eyebrow">МАРШРУТ ПРОВЕРКИ ПО ШАГАМ</div>
+        <div class="stepper-tabs" id="stepperTabs"></div>
+        <div class="step-detail-box" id="stepDetailBox" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- CTA BANNER 1 -->
+    <section class="cta-banner">
+      <h3>Готовы попробовать свои силы?</h3>
+      <p>Сделайте первый шаг к дополнительному доходу прямо сейчас. Начните с самого простого и интересного задания на этой неделе!</p>
+      <button type="button" class="btn btn-primary" onclick="openTaskModal()">
+        <i data-lucide="play-circle" width="18" height="18"></i>
+        <span>Начать первое задание</span>
+      </button>
+    </section>
+
+    <!-- PROGRESSION (LEVELS) -->
+    <section id="progression" class="section-block" aria-labelledby="progression-heading">
+      <div class="section-header">
+        <span class="eyebrow">КАРЬЕРНЫЙ РОСТ</span>
+        <h2 id="progression-heading" class="section-title">Чем больше опыта, тем выгоднее задания</h2>
+        <p class="section-desc">
+          Мы ценим наших агентов. С каждым выполненным заданием ваш рейтинг растёт, открывая доступ к более интересным и высокооплачиваемым сценариям.
+        </p>
+      </div>
+
+      <div class="level-grid">
+        <div class="level-card lvl-1">
+          <span class="level-badge">УРОВЕНЬ 1</span>
+          <h3 class="method-title">Новичок</h3>
+          <p class="method-text">Простые проверки в магазинах у дома. Отличный старт для знакомства с процессом.</p>
+          <div class="level-price">от 700 ₽</div>
+          <p class="method-text" style="font-size: 0.875rem; margin-top: auto;">Стандартные чек-листы</p>
+        </div>
+
+        <div class="level-card lvl-2">
+          <span class="level-badge">УРОВЕНЬ 2</span>
+          <h3 class="method-title">Опытный агент</h3>
+          <p class="method-text">Более детальные проверки, включая оценку работы онлайн-доставки и сложные сценарии.</p>
+          <div class="level-price">до 1 500 ₽</div>
+          <p class="method-text" style="font-size: 0.875rem; margin-top: auto;">Доступ к премиум-объектам</p>
+        </div>
+
+        <div class="level-card lvl-3">
+          <span class="level-badge">УРОВЕНЬ 3</span>
+          <h3 class="method-title">Эксперт</h3>
+          <p class="method-text">Секретные проверки высокой сложности. Выполняются реже, но приносят максимальный доход.</p>
+          <div class="level-price">до 3 000 ₽</div>
+          <p class="method-text" style="font-size: 0.875rem; margin-top: auto;">Персональный менеджер</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RETAIL OBJECTS -->
+    <section id="objects" class="section-block" aria-labelledby="objects-heading">
+      <div class="section-header">
+        <span class="eyebrow">ПРИМЕРНЫЕ ОБЪЕКТЫ</span>
+        <h2 id="objects-heading" class="section-title">Кого мы проверяем</h2>
+        <p class="section-desc">
+          Мы работаем с крупнейшими представителями ритейла и e-commerce. Ниже приведены примеры объектов, которые вы можете встретить в заданиях.
+        </p>
+      </div>
+
+      <div class="instruction-banner" role="note">
+        <i data-lucide="alert-triangle" width="20" height="20" class="instruction-banner-icon" aria-hidden="true"></i>
+        <div>
+          <strong>Важное правило:</strong> выполняйте задание инкогнито. Ни в коем случае не сообщайте сотрудникам <strong>банка и магазина</strong>, что вы тайный покупатель. Ведите себя как обычный клиент.
+        </div>
+      </div>
+
+      <div class="store-grid">
+        <div class="store-badge">
+          <div class="store-icon"><i data-lucide="shopping-bag" width="16" height="16"></i></div>
+          <div class="store-name">Пятёрочка</div>
+        </div>
+        <div class="store-badge">
+          <div class="store-icon"><i data-lucide="shopping-bag" width="16" height="16"></i></div>
+          <div class="store-name">Магнит</div>
+        </div>
+        <div class="store-badge">
+          <div class="store-icon"><i data-lucide="shopping-bag" width="16" height="16"></i></div>
+          <div class="store-name">Красное & Белое</div>
+        </div>
+        <div class="store-badge">
+          <div class="store-icon"><i data-lucide="shopping-cart" width="16" height="16"></i></div>
+          <div class="store-name">Самокат</div>
+        </div>
+        <div class="store-badge">
+          <div class="store-icon"><i data-lucide="shopping-cart" width="16" height="16"></i></div>
+          <div class="store-name">ВкусВилл</div>
+        </div>
+        <div class="store-badge">
+          <div class="store-icon"><i data-lucide="truck" width="16" height="16"></i></div>
+          <div class="store-name">Яндекс.Еда</div>
+        </div>
+        <div class="store-badge">
+          <div class="store-icon"><i data-lucide="truck" width="16" height="16"></i></div>
+          <div class="store-name">Delivery Club</div>
+        </div>
+        <div class="store-badge">
+          <div class="store-icon"><i data-lucide="package" width="16" height="16"></i></div>
+          <div class="store-name">Ozon</div>
+        </div>
+        <div class="store-badge">
+          <div class="store-icon"><i data-lucide="package" width="16" height="16"></i></div>
+          <div class="store-name">Wildberries</div>
+        </div>
+        <div class="store-badge">
+          <div class="store-icon"><i data-lucide="shopping-bag" width="16" height="16"></i></div>
+          <div class="store-name">Перекрёсток</div>
+        </div>
+        
+        <div class="store-note">
+          <i data-lucide="info" width="16" height="16" style="vertical-align: middle; margin-right: 6px;"></i>
+          Точный список объектов зависит от вашего города. Задания обновляются каждую неделю!
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section-block" aria-labelledby="faq-heading">
+      <div class="section-header">
+        <span class="eyebrow">ЧАСТЫЕ ВОПРОСЫ</span>
+        <h2 id="faq-heading" class="section-title">Коротко о главном</h2>
+        <p class="section-desc">
+          Собрали ответы на вопросы, которые чаще всего задают новые тайные покупатели.
+        </p>
+      </div>
+
+      <div class="faq-grid" id="faqGrid">
+        <details class="faq-item">
+          <summary>Что такое тайный покупатель и зачем это нужно магазину?</summary>
+          <div class="faq-body">
+            Тайный покупатель — это независимый участник, который проходит клиентский путь как обычный клиент и фиксирует качество сервиса по чек-листу. Ритейл получает объективную картину того, как реально работает персонал, выкладка товара и служба доставки — без прикрас официальной отчётности.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Как проходит проверка магазина?</summary>
+          <div class="faq-body">
+            Вы выбираете задание, внимательно изучаете чек-лист и отправляетесь в магазин (или оформляете онлайн-заказ). Вам нужно оценить несколько параметров (например, вежливость кассира, наличие акционного товара). В конце вы заполняете короткий отчёт и получаете выплату.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Правда ли, что вы делаете предоплату?</summary>
+          <div class="faq-body">
+            Да, мы дорожим репутацией и хотим, чтобы вы были уверены в нас. Перед началом выполнения задания мы переводим вам предоплату. Оставшаяся часть вознаграждения выплачивается сразу после проверки вашего отчёта.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Вы сотрудничаете с банками?</summary>
+          <div class="faq-body">
+            Да, мы являемся надёжными партнёрами крупнейших финансовых организаций, таких как Альфа-Банк, ВТБ, Т-Банк и других лидеров рынка. Это гарантирует безопасность сделок и своевременные выплаты.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Нужен ли опыт в тайных проверках?</summary>
+          <div class="faq-body">
+            Нет. Все шаги расписаны в чек-листе, а менеджер сопровождает вас на каждом этапе. Достаточно быть внимательным к деталям и вовремя присылать короткие отчёты.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Сколько времени занимает одна проверка?</summary>
+          <div class="faq-body">
+            В среднем около 20 минут активных действий: визит в магазин, оценка по чек-листу и покупка (если требуется по условиям). Плюс несколько минут на отчёт в конце.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Нужно ли тратить свои деньги на покупки?</summary>
+          <div class="faq-body">
+            В большинстве заданий требуется совершить небольшую покупку (до 500 ₽). Вы приобретаете те товары, которые действительно нужны вам в быту, а мы выплачиваем щедрое вознаграждение за качественно проведённый аудит сервиса.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Почему нельзя раскрывать себя как тайного покупателя?</summary>
+          <div class="faq-body">
+            Если сотрудники <strong>банка или магазина</strong> узнают, что их проверяют, они изменят своё поведение, и данные получатся недостоверными. Вы должны вести себя абсолютно естественно, как обычный покупатель.
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- CTA BANNER 2 -->
+    <section class="cta-banner" style="margin-bottom: var(--space-xl);">
+      <h3>Присоединяйтесь к Service Check</h3>
+      <p>Станьте частью команды профессионалов. Получайте удовольствие от процесса, совмещайте приятное с полезным и зарабатывайте от 30 000 ₽ в месяц.</p>
+      <button type="button" class="btn btn-primary" onclick="openContactModal()">
+        <i data-lucide="message-square" width="18" height="18"></i>
+        <span>Написать менеджеру</span>
+      </button>
+    </section>
+
+    <!-- GUARANTEE -->
+    <section id="guarantee" class="section-block" aria-labelledby="guarantee-heading">
+      <div class="guarantee-card">
+        <div style="display: flex; align-items: center; gap: var(--space-sm);">
+          <div class="method-icon-wrap" aria-hidden="true">
+            <i data-lucide="badge-check" width="20" height="20"></i>
+          </div>
+          <div>
+            <div class="eyebrow">ГАРАНТИЯ ВЫПЛАТ SERVICE CHECK</div>
+            <h3 id="guarantee-heading" class="method-title">Надёжность и предоплата за каждое задание</h3>
+          </div>
+        </div>
+        <p class="method-text" style="max-width: 68ch;">
+          Мы гордимся нашим партнёрством с крупнейшими банками (Альфа-Банк, ВТБ, Т-Банк и др.) и лидерами ритейла. Благодаря этому мы можем гарантировать финансовую безопасность. <strong>Перед началом выполнения задания мы делаем предоплату</strong>, чтобы вы были абсолютно спокойны. Оставшаяся часть вознаграждения начисляется сразу после успешной проверки отчёта.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+          <button type="button" class="btn btn-primary" onclick="openContactModal()">
+            <i data-lucide="message-square" width="16" height="16" aria-hidden="true"></i>
+            <span>Написать команде</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong>Service Check</strong> — Независимый аудит клиентского сервиса
+    </div>
+    <button type="button" class="btn btn-secondary" onclick="openContactModal()">
+      <i data-lucide="headphones" width="16" height="16" aria-hidden="true"></i>
+      <span>Связаться с менеджером или руководителем</span>
+    </button>
+  </footer>
+
+  <!-- INSTRUCTION MODAL -->
+  <div class="modal-overlay" id="taskModal" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-top">
+        <div>
+          <span class="eyebrow">ПРАВИЛА БЕЗОПАСНОСТИ</span>
+          <h2 id="taskModalTitle" class="modal-title">Перед началом проверки</h2>
+        </div>
+        <button type="button" class="icon-btn" onclick="closeTaskModal()" aria-label="Закрыть окно">
+          <i data-lucide="x" width="18" height="18" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="instruction-alert-box" role="alert">
+        ⚠️ ВНИМАНИЕ: Обязательно ознакомьтесь с правилами. Если вы нарушите правила или раскроете себя перед сотрудниками <strong>банка и магазина</strong>, оплата не будет начислена.
+      </div>
+
+      <div class="dialog-metrics" style="grid-template-columns: 1fr 1fr;">
+        <div>
+          <dt>Время выполнения</dt>
+          <dd>20 мин</dd>
+        </div>
+        <div>
+          <dt>Награда</dt>
+          <dd style="color: var(--primary)">от 700 до 3 000 ₽</dd>
+        </div>
+      </div>
+
+      <label class="checkbox-row" for="taskConfirmCheckbox">
+        <input type="checkbox" id="taskConfirmCheckbox" onchange="clearTaskError()">
+        <span>Я внимательно изучил(а) правила и обязуюсь действовать строго по чек-листу</span>
+      </label>
+
+      <div id="taskModalError" class="inline-error" role="alert">
+        Пожалуйста, отметьте чекбокс выше, чтобы подтвердить готовность к заданию.
+      </div>
+
+      <div id="taskLaunchedPanel" class="launched-panel">
+        <div class="eyebrow">ЗАДАНИЕ АКТИВИРОВАНО</div>
+        <p class="method-text">
+          Вы готовы приступить к проверке. Напишите менеджеру, чтобы получить полный чек-лист, детали текущего задания и предоплату.
+        </p>
+        <button type="button" class="btn btn-outline-accent" onclick="switchTaskToContact()">
+          <i data-lucide="send" width="16" height="16" aria-hidden="true"></i>
+          <span>Получить чек-лист и предоплату</span>
+        </button>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); justify-content: flex-end;">
+        <button type="button" class="btn btn-secondary" onclick="closeTaskModal()">Закрыть</button>
+        <button type="button" class="btn btn-primary" onclick="confirmTaskStart()">
+          <i data-lucide="check-circle" width="16" height="16" aria-hidden="true"></i>
+          <span>Подтвердить готовность</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT MODAL -->
+  <div class="modal-overlay" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-top">
+        <div>
+          <span class="eyebrow">ОПЕРАТИВНАЯ СВЯЗЬ В TELEGRAM</span>
+          <h2 id="contactModalTitle" class="modal-title">С кем связаться?</h2>
+        </div>
+        <button type="button" class="icon-btn" onclick="closeContactModal()" aria-label="Закрыть окно связи">
+          <i data-lucide="x" width="18" height="18" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <p class="method-text">
+        Выберите удобный формат общения. Мы всегда на связи и готовы помочь на любом этапе.
+      </p>
+
+      <div class="contact-option-card">
+        <div class="contact-handle-row">
+          <strong>Менеджер проекта</strong>
+          <span class="channel-handle">@Sofia_manager_rko</span>
+        </div>
+        <p class="method-text">
+          Пишите по любым вопросам: выбор заданий, помощь с чек-листом, технические моменты, получение предоплаты и финальных выплат.
+        </p>
+        <a class="btn btn-primary" href="https://t.me/Sofia_manager_rko" target="_blank" rel="noopener">
+          <i data-lucide="send" width="16" height="16" aria-hidden="true"></i>
+          <span>Написать менеджеру</span>
+        </a>
+      </div>
+
+      <div class="contact-option-card">
+        <div class="contact-handle-row">
+          <strong>Руководитель проекта</strong>
+          <span class="channel-handle">@artur_rko</span>
+        </div>
+        <p class="method-text">
+          Открыт к диалогу по любым вопросам. Если вам нужен персональный подход, вы хотите обсудить масштабное сотрудничество или предложить идею по улучшению сервиса — напишите лично руководителю.
+        </p>
+        <a class="btn btn-outline-accent" href="https://t.me/artur_rko" target="_blank" rel="noopener">
+          <i data-lucide="shield" width="16" height="16" aria-hidden="true"></i>
+          <span>Написать руководителю</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const AUDIT_STEPS = [
+      {
+        num: `ШАГ 01`,
+        short: `Выбор задания`,
+        title: `Ознакомление с чек-листом`,
+        desc: `Выбираете доступный магазин, внимательно изучаете правила и чек-лист задания, после чего подтверждаете готовность к его выполнению.`
+      },
+      {
+        num: `ШАГ 02`,
+        short: `Предоплата`,
+        title: `Получение предоплаты`,
+        desc: `Мы переводим вам предоплату на карту до начала задания. Вы получаете финансовую гарантию нашей честности и можете смело приступать к проверке.`
+      },
+      {
+        num: `ШАГ 03`,
+        short: `Посещение объекта`,
+        title: `Проверка магазина или получение заказа`,
+        desc: `Отправляетесь в магазин или оформляете доставку. Фиксируете время, проверяете наличие акционных товаров, оцениваете чистоту и вежливость персонала.`
+      },
+      {
+        num: `ШАГ 04`,
+        short: `Отчёт`,
+        title: `Заполнение анкеты`,
+        desc: `Совершаете тестовую покупку (если нужно) и заполняете короткий отчёт по готовому шаблону. Прикрепляете фото чека для подтверждения.`
+      },
+      {
+        num: `ШАГ 05`,
+        short: `Выплата`,
+        title: `Получение остатка награды`,
+        desc: `После проверки отчёта вы получаете оставшуюся часть вознаграждения (в некоторых заданиях общая сумма достигает 3 000 ₽) и открываете доступ к новым уровням.`
+      }
+    ];
+
+    let appState = {
+      themeMode: `dark`,
+      activeStepIdx: 0
+    };
+
+    function applyTheme(mode) {
+      const effective = (mode === `light` || mode === `dark`) ? mode : `dark`;
+      document.documentElement.setAttribute(`data-theme`, effective);
+      const labelEl = document.getElementById(`themeToggleLabel`);
+      if (labelEl) {
+        labelEl.textContent = effective === `light` ? `Тема: Изумруд` : `Тема: Золото`;
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute(`data-theme`) || `dark`;
+      const next = current === `dark` ? `light` : `dark`;
+      appState.themeMode = next;
+      applyTheme(next);
+    }
+
+    function scrollToSection(id) {
+      const target = document.getElementById(id);
+      if (target) target.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function renderStepper() {
+      const tabsEl = document.getElementById(`stepperTabs`);
+      const detailEl = document.getElementById(`stepDetailBox`);
+      if (!tabsEl || !detailEl) return;
+
+      tabsEl.innerHTML = AUDIT_STEPS.map((step, idx) => `
+        <button type="button"
+                class="step-tab ${idx === appState.activeStepIdx ? `active` : ``}"
+                onclick="selectAuditStep(${idx})">
+          <span class="step-tab-num">${step.num}</span>
+          <span class="step-tab-label">${step.short}</span>
+        </button>
+      `).join(``);
+
+      const active = AUDIT_STEPS[appState.activeStepIdx] || AUDIT_STEPS[0];
+      detailEl.innerHTML = `
+        <span class="eyebrow">${active.num} • ДЕТАЛИ ЭТАПА</span>
+        <h3 class="method-title">${active.title}</h3>
+        <p class="method-text">${active.desc}</p>
+      `;
+    }
+
+    function selectAuditStep(idx) {
+      appState.activeStepIdx = idx;
+      renderStepper();
+    }
+
+    // Modal Functions
+    function openTaskModal() {
+      const modal = document.getElementById(`taskModal`);
+      const checkEl = document.getElementById(`taskConfirmCheckbox`);
+      const errorEl = document.getElementById(`taskModalError`);
+      const launchedEl = document.getElementById(`taskLaunchedPanel`);
+      
+      if (checkEl) checkEl.checked = false;
+      if (errorEl) errorEl.classList.remove(`visible`);
+      if (launchedEl) launchedEl.classList.remove(`visible`);
+
+      if (modal) {
+        modal.classList.add(`open`);
+        if (window.lucide) window.lucide.createIcons();
+      }
+    }
+
+    function closeTaskModal() {
+      const modal = document.getElementById(`taskModal`);
+      if (modal) modal.classList.remove(`open`);
+    }
+
+    function clearTaskError() {
+      const errorEl = document.getElementById(`taskModalError`);
+      if (errorEl) errorEl.classList.remove(`visible`);
+    }
+
+    function confirmTaskStart() {
+      const checkEl = document.getElementById(`taskConfirmCheckbox`);
+      const errorEl = document.getElementById(`taskModalError`);
+      const launchedEl = document.getElementById(`taskLaunchedPanel`);
+
+      if (!checkEl || !checkEl.checked) {
+        if (errorEl) errorEl.classList.add(`visible`);
+        return;
+      }
+      if (errorEl) errorEl.classList.remove(`visible`);
+      if (launchedEl) launchedEl.classList.add(`visible`);
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function switchTaskToContact() {
+      closeTaskModal();
+      openContactModal();
+    }
+
+    function openContactModal() {
+      const modal = document.getElementById(`contactModal`);
+      if (modal) {
+        modal.classList.add(`open`);
+        if (window.lucide) window.lucide.createIcons();
+      }
+    }
+
+    function closeContactModal() {
+      const modal = document.getElementById(`contactModal`);
+      if (modal) modal.classList.remove(`open`);
+    }
+
+    function attachGlobalListeners() {
+      const taskModal = document.getElementById(`taskModal`);
+      const contactModal = document.getElementById(`contactModal`);
+
+      if (taskModal) {
+        taskModal.addEventListener(`click`, (e) => { if (e.target === taskModal) closeTaskModal(); });
+      }
+      if (contactModal) {
+        contactModal.addEventListener(`click`, (e) => { if (e.target === contactModal) closeContactModal(); });
+      }
+      document.addEventListener(`keydown`, (e) => {
+        if (e.key === `Escape`) {
+          closeTaskModal();
+          closeContactModal();
+        }
+      });
+    }
+
+    function initApp() {
+      applyTheme(appState.themeMode);
+      renderStepper();
+      attachGlobalListeners();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
